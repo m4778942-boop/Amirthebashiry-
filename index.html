@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cloud PC Access</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #333; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin: 5px 0; }
+        .btn:hover { background: #0056b3; }
+        code { background: #eee; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>💻 My Cloud PC</h1>
+    <p>Access your Windows 10 PC from phone or anywhere.</p>
+
+    <div class="card">
+        <h2>RustDesk (Best for full desktop + gaming)</h2>
+        <p>Password: <code>3fcf103789</code></p>
+        <p>1. Install RustDesk app on your phone.</p>
+        <p>2. Enter your PC's RustDesk ID and the password above.</p>
+        <a class="btn" href="https://rustdesk.com/download" target="_blank">Get RustDesk App</a>
+    </div>
+
+    <div class="card">
+        <h2>Tailscale Network</h2>
+        <p>Your PC is on Tailscale. Install Tailscale app on phone and log in with the same account.</p>
+        <p>Then you can use RDP, browser, or other apps over the private network.</p>
+        <a class="btn" href="https://tailscale.com/download" target="_blank">Get Tailscale App</a>
+    </div>
+
+    <div class="card">
+        <h2>Jupyter Notebook (GPU if available)</h2>
+        <p>Start on PC with:</p>
+        <code>jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser</code>
+        <p>Then open <code>http://<tailscale-ip>:8888</code> on phone browser.</p>
+    </div>
+
+    <div class="card">
+        <h2>Codespaces Desktop</h2>
+        <p>Open the GitHub repo in Codespaces for a browser desktop.</p>
+        <a class="btn" href="https://github.com/m4778942-boop/Amirthebashiry-" target="_blank">Go to Repo</a>
+    </div>
+
+    <p><small>Keep this page private. Credentials are shown for your convenience.</small></p>
+</body>
+</html>
