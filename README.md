@@ -1,76 +1,42 @@
-# Cloud PC Setup for Windows 10 + GitHub Codespaces
+# Full Cloud PC using GitHub Codespaces + Google Colab
 
-This repo helps you turn your Windows 10 machine into a remotely accessible "cloud PC" (great for gaming and apps) and also set up GitHub Codespaces as a browser-based desktop environment.
+This project turns **GitHub Codespaces** into a browser-based cloud desktop (Linux) that you can use from your phone, mixed with **Google Colab** for free GPU notebooks.
 
-**Credentials set as requested:**
-- RustDesk permanent password: `3fcf103789`
-- Tailscale auth key: `tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc`
+**Important limitations (honest):**
+- Codespaces = Linux only (no full Windows 10 desktop).
+- No powerful dedicated GPU for games in free Codespaces.
+- Sessions are temporary (stop when you close them).
+- Good for browsing, coding, light apps, browser games.
+- Not suitable for heavy AAA Windows games or persistent full Windows PC.
+- Google Colab gives free T4 GPU for notebooks (temporary sessions).
 
-**Important:** Keep this repository **private** since credentials are now in the scripts and pages.
+## How to use from your phone anytime
 
-## Features
-- **Remote access to Windows 10** for gaming, Chrome, and any apps (using RustDesk + Tailscale)
-- **GitHub Codespaces** as a cloud desktop with browser access (Chrome, apps, but not for heavy gaming)
-- **Self-hosted GitHub Actions runner** on your Windows 10
-- **Jupyter Notebook server** (Google Colab style) accessible remotely / on mobile
-- **Simple mobile access page** (`index.html`)
-
-## Prerequisites
-- Your Windows 10 PC (admin rights)
-- GitHub account with this repo
-- Tailscale + RustDesk installed
-
-## 1. Remote Access to Windows 10 (Best for Gaming + Mobile)
-
-### RustDesk
-1. Install RustDesk from https://rustdesk.com on Windows 10.
-2. Install as service (Settings > General > Service > Start).
-3. Set permanent password to: `3fcf103789`
-4. Note your RustDesk ID.
-5. On phone: Install RustDesk app → enter ID + password.
-
-### Tailscale
-1. Install Tailscale on Windows 10.
-2. Run the auth key (or use windows-setup.ps1):
-   ```
-   tailscale up --auth-key=tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc
-   ```
-3. Install Tailscale app on phone and log in with same account.
-4. Now your PC is reachable privately. Use RDP, browser, or RustDesk over it.
-
-**For gaming on phone:** Use RustDesk app (or Steam Link / Moonlight if preferred).
-
-## 2. Jupyter Notebook Server (Google Notebook style + GPU)
-
-On Windows PC (after Python is installed):
-```powershell
-pip install jupyter
-jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --NotebookApp.token='' --NotebookApp.password=''
-```
-Access from phone/browser at `http://<your-tailscale-ip>:8888`
-
-**GPU:** If you have an NVIDIA GPU, install the CUDA toolkit and GPU-enabled packages (e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu121`). Jupyter will then use the GPU.
-
-## 3. GitHub Codespaces as Cloud Desktop
-
-1. Open this repo in Codespaces.
-2. Run:
+1. Bookmark the `index.html` page (or view it raw on GitHub).
+2. Click **Launch Codespace** on the site.
+3. When the Codespace opens, run in the terminal:
    ```bash
    chmod +x codespace-desktop.sh
    ./codespace-desktop.sh
    ```
-3. Make port 6080 public and open the noVNC URL.
+4. Go to the **Ports** tab → set port **6080** to **Public** → open the link.
+5. On your phone: noVNC gives you virtual keyboard (sidebar) and touch-as-mouse gestures.
 
-## 4. Self-hosted Runner
+### More power
+When creating the Codespace, select a larger machine type (more CPU/RAM) if available in your account.
 
-Follow instructions in previous sections or the script.
+## Google Colab Mix
+- Open the `colab-mix.ipynb` file in Google Colab, or create a new one.
+- Turn on GPU: Runtime → Change runtime type → GPU.
+- Use Colab for AI/ML/coding that needs GPU, and Codespaces for full desktop.
 
-## Mobile Site
+## Files
+- `index.html` — Mobile site to launch everything.
+- `codespace-desktop.sh` — Starts the desktop with Chrome/Firefox + apps.
+- `.devcontainer/devcontainer.json` — Requests more RAM/CPU.
+- `colab-mix.ipynb` — Example Colab notebook.
 
-Open `index.html` in the repo (or host it) for quick access links and credentials on your phone.
+## Start now
+Open the repo → Code → Codespaces → Create codespace on main → run the script → open port 6080.
 
-## Gaming Notes
-- **Best for gaming + full apps:** Remote into your Windows 10 PC (with GPU) via RustDesk from phone or other device.
-- Codespaces: Good for coding/browsing. No real GPU for games.
-
-Everything is ready. Run `windows-setup.ps1` as Administrator on your PC to apply the settings.
+Bookmark the index.html for phone access.
