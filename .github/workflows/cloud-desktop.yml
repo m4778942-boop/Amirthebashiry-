@@ -1,0 +1,64 @@
+name: Cloud Desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes to stay online (10-330)
+        required: false
+        default: "120"
+        type: string
+
+jobs:
+  desktop:
+    name: Linux desktop via Tailscale and RustDesk
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Join Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTH_KEY }}
+          hostname: gh-cloud-pc
+          args: --accept-routes --ssh
+
+      - name: Start desktop and RustDesk
+        env:
+          RD_PW: ${{ secrets.RUSTDESK_PASSWORD }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          set -eu
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            xvfb xfce4 xfce4-terminal dbus-x11 firefox wget ca-certificates python3
+          VER=$(python3 - <<'PY'
+          import json, urllib.request
+          with urllib.request.urlopen("https://api.github.com/repos/rustdesk/rustdesk/releases/latest") as r:
+              print(json.load(r)["tag_name"])
+          PY
+          )
+          wget -q -O /tmp/rustdesk.deb "https://github.com/rustdesk/rustdesk/releases/download/${VER}/rustdesk-${VER}-x86_64.deb"
+          sudo apt-get install -y /tmp/rustdesk.deb || sudo dpkg -i /tmp/rustdesk.deb || true
+          sudo apt-get install -f -y
+          export DISPLAY=:1
+          Xvfb :1 -screen 0 1280x720x24 >/tmp/xvfb.log 2>&1 &
+          sleep 2
+          dbus-launch --exit-with-session startxfce4 >/tmp/xfce.log 2>&1 &
+          sleep 4
+          mkdir -p "$HOME/.config/rustdesk"
+          rustdesk --password "$RD_PW" >/tmp/rd.log 2>&1 &
+          sleep 10
+          echo "===== CLOUD PC READY ====="
+          echo "Tailscale hostname: gh-cloud-pc"
+          tailscale ip -4 || true
+          echo "RustDesk ID:"
+          rustdesk --get-id || true
+          echo "RustDesk password is secret RUSTDESK_PASSWORD (not printed)."
+          echo "This machine is Ubuntu on a GitHub runner: 2 CPU, no GPU, wiped when the job ends."
+          echo "It is not Windows 10 and not a gaming PC."
+          MINS="${MINUTES:-120}"
+          case "$MINS" in ''|*[!0-9]*) MINS=120 ;; esac
+          if [ "$MINS" -gt 330 ]; then MINS=330; fi
+          if [ "$MINS" -lt 10 ]; then MINS=10; fi
+          echo "Staying online for ${MINS} minutes."
+          sleep $((MINS * 60))
