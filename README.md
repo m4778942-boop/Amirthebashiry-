@@ -1,38 +1,39 @@
-# Windows PC Access via Tailscale + RDP (from phone)
+# Cloud desktop on GitHub
 
-This setup lets you open your **Windows 10 PC** from your phone using Tailscale + Remote Desktop (RDP).
+This repo starts a temporary Linux desktop on a GitHub-hosted runner.
+You reach it with Tailscale and RustDesk. Nothing runs on your laptop.
 
-**Your credentials:**
-- Tailscale auth key: `tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc`
-- RustDesk password (optional alternative): `3fcf103789`
+## Secrets (required)
 
-**Keep this repo private.**
+In the repo go to Settings → Secrets and variables → Actions and set:
 
-## Quick Setup on Windows 10
+| Name | Value |
+|---|---|
+| `TAILSCALE_AUTH_KEY` | A reusable Tailscale auth key |
+| `RUSTDESK_PASSWORD` | The RustDesk permanent password |
 
-1. Install [Tailscale](https://tailscale.com/download) on your PC.
-2. Download and run `windows-setup.ps1` as **Administrator**.
-   - It enables Remote Desktop
-   - Connects Tailscale with your key
-   - Shows your Tailscale IP
+Do not put those values in files. This repository is public, so anything committed is visible to the internet.
 
-## Access from Phone
+If an auth key was ever committed, revoke it in the [Tailscale admin console](https://login.tailscale.com/admin/settings/keys) and create a new one. Old commits still contain the old key.
 
-1. Install **Tailscale** app on your phone and log in with the same account.
-2. Install **Microsoft Remote Desktop** app (official, free).
-3. Add a PC using the Tailscale IP shown by the script.
-4. Connect with your normal Windows username + password.
+## Start the cloud PC
 
-You now have full Windows desktop, can run `.exe` files, games, etc. from your phone.
+Open this shortcut and click **Run workflow**:
 
-## Alternative: RustDesk
+https://github.com/m4778942-boop/Amirthebashiry-/actions/workflows/cloud-desktop.yml
 
-Install RustDesk on PC and phone. Set permanent password to `3fcf103789` and start the service.
+Then open the running job log. It prints:
 
-## Codespaces + Colab (optional cloud part)
+- Tailscale hostname: `gh-cloud-pc`
+- Tailscale IPv4
+- RustDesk ID
 
-The Linux Codespaces desktop and Colab notebooks are still in the repo if you want browser-based options, but for real Windows + `.exe` + games, use Tailscale + RDP on your own PC.
+On your phone install Tailscale (same account) and RustDesk. Connect to that ID with `RUSTDESK_PASSWORD`.
 
-## Files
-- `windows-setup.ps1` — Main setup script (enables RDP + Tailscale)
-- `index.html` — Old browser shortcuts
+## Limits
+
+GitHub does not offer a Windows 10 runner and standard runners have no GPU.
+The desktop is Ubuntu, about 2 CPU and 7 GB RAM, and dies when the job ends (max about 6 hours).
+It is fine for a browser and light apps. It is not a cloud gaming PC.
+
+Making the repository private is strongly recommended.
