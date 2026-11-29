@@ -1,42 +1,38 @@
-# Full Cloud PC using GitHub Codespaces + Google Colab
+# Windows PC Access via Tailscale + RDP (from phone)
 
-This project turns **GitHub Codespaces** into a browser-based cloud desktop (Linux) that you can use from your phone, mixed with **Google Colab** for free GPU notebooks.
+This setup lets you open your **Windows 10 PC** from your phone using Tailscale + Remote Desktop (RDP).
 
-**Important limitations (honest):**
-- Codespaces = Linux only (no full Windows 10 desktop).
-- No powerful dedicated GPU for games in free Codespaces.
-- Sessions are temporary (stop when you close them).
-- Good for browsing, coding, light apps, browser games.
-- Not suitable for heavy AAA Windows games or persistent full Windows PC.
-- Google Colab gives free T4 GPU for notebooks (temporary sessions).
+**Your credentials:**
+- Tailscale auth key: `tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc`
+- RustDesk password (optional alternative): `3fcf103789`
 
-## How to use from your phone anytime
+**Keep this repo private.**
 
-1. Bookmark the `index.html` page (or view it raw on GitHub).
-2. Click **Launch Codespace** on the site.
-3. When the Codespace opens, run in the terminal:
-   ```bash
-   chmod +x codespace-desktop.sh
-   ./codespace-desktop.sh
-   ```
-4. Go to the **Ports** tab → set port **6080** to **Public** → open the link.
-5. On your phone: noVNC gives you virtual keyboard (sidebar) and touch-as-mouse gestures.
+## Quick Setup on Windows 10
 
-### More power
-When creating the Codespace, select a larger machine type (more CPU/RAM) if available in your account.
+1. Install [Tailscale](https://tailscale.com/download) on your PC.
+2. Download and run `windows-setup.ps1` as **Administrator**.
+   - It enables Remote Desktop
+   - Connects Tailscale with your key
+   - Shows your Tailscale IP
 
-## Google Colab Mix
-- Open the `colab-mix.ipynb` file in Google Colab, or create a new one.
-- Turn on GPU: Runtime → Change runtime type → GPU.
-- Use Colab for AI/ML/coding that needs GPU, and Codespaces for full desktop.
+## Access from Phone
+
+1. Install **Tailscale** app on your phone and log in with the same account.
+2. Install **Microsoft Remote Desktop** app (official, free).
+3. Add a PC using the Tailscale IP shown by the script.
+4. Connect with your normal Windows username + password.
+
+You now have full Windows desktop, can run `.exe` files, games, etc. from your phone.
+
+## Alternative: RustDesk
+
+Install RustDesk on PC and phone. Set permanent password to `3fcf103789` and start the service.
+
+## Codespaces + Colab (optional cloud part)
+
+The Linux Codespaces desktop and Colab notebooks are still in the repo if you want browser-based options, but for real Windows + `.exe` + games, use Tailscale + RDP on your own PC.
 
 ## Files
-- `index.html` — Mobile site to launch everything.
-- `codespace-desktop.sh` — Starts the desktop with Chrome/Firefox + apps.
-- `.devcontainer/devcontainer.json` — Requests more RAM/CPU.
-- `colab-mix.ipynb` — Example Colab notebook.
-
-## Start now
-Open the repo → Code → Codespaces → Create codespace on main → run the script → open port 6080.
-
-Bookmark the index.html for phone access.
+- `windows-setup.ps1` — Main setup script (enables RDP + Tailscale)
+- `index.html` — Old browser shortcuts
