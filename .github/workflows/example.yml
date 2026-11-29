@@ -1,0 +1,13 @@
+name: Example Self-Hosted Job
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hello from Windows
+        run: echo "Running on your Windows 10 cloud-like PC!"
+        shell: powershell
