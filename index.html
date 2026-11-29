@@ -3,53 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Cloud PC - Access Anytime from Phone</title>
+    <title>Cloud PC shortcut</title>
     <style>
-        body { font-family: system-ui, Arial, sans-serif; max-width: 500px; margin: 20px auto; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-        h1 { text-align: center; }
-        .card { background: rgba(255,255,255,0.95); color: #333; padding: 20px; border-radius: 15px; margin: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .btn { display: block; background: #4CAF50; color: white; padding: 14px; text-align: center; text-decoration: none; border-radius: 8px; margin: 10px 0; font-weight: bold; }
-        .btn:hover { background: #45a049; }
-        .btn-blue { background: #2196F3; }
-        .btn-blue:hover { background: #0b7dda; }
-        .btn-purple { background: #9c27b0; }
-        small { color: #666; }
+        body { font-family: system-ui, Arial, sans-serif; max-width: 520px; margin: 20px auto; padding: 15px; background: #111; color: #eee; }
+        .card { background: #1c1c1c; padding: 18px; border-radius: 12px; margin: 12px 0; }
+        a.btn { display: block; background: #2ea043; color: white; padding: 14px; text-align: center; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        code { color: #9cdcfe; }
     </style>
 </head>
 <body>
-    <h1>🌐 My Cloud PC</h1>
-    <p style="text-align:center;">Access your GitHub cloud desktop + Google Colab from your phone anytime.</p>
-
+    <h1>Cloud PC</h1>
     <div class="card">
-        <h2>1. Start Cloud Desktop (Codespaces)</h2>
-        <p>Full Linux desktop in the cloud with browser, apps, virtual keyboard & mouse for mobile.</p>
-        <a class="btn" href="https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=m4778942-boop/Amirthebashiry-" target="_blank">Launch Codespace</a>
-        <p><small>After it starts: Run <code>./codespace-desktop.sh</code> then open port 6080.</small></p>
+        <p>This button opens the GitHub Action that starts the desktop. It does not run on your phone or laptop.</p>
+        <a class="btn" href="https://github.com/m4778942-boop/Amirthebashiry-/actions/workflows/cloud-desktop.yml">Start cloud desktop</a>
+        <p>Click <b>Run workflow</b>. In the job log, copy the Tailscale IP and the RustDesk ID.</p>
+        <p>Phone: Tailscale (same account) + RustDesk. Password is the <code>RUSTDESK_PASSWORD</code> secret.</p>
+        <p>Hostname on your tailnet: <code>gh-cloud-pc</code></p>
     </div>
-
     <div class="card">
-        <h2>2. Google Colab (with GPU)</h2>
-        <p>Free GPU notebooks mixed in. Great for AI, coding, and extra compute.</p>
-        <a class="btn btn-blue" href="https://colab.research.google.com/#create=true" target="_blank">Open New Colab</a>
-        <p><small>In Colab: Runtime > Change runtime type > GPU for free T4 GPU.</small></p>
+        <p>Ubuntu only. About 2 CPU, no GPU, gone when the job stops (max ~6 hours). Not Windows 10 and not for games.</p>
     </div>
-
-    <div class="card">
-        <h2>3. Quick Tips for Phone</h2>
-        <ul>
-            <li>Desktop uses noVNC: Touch = mouse, sidebar has keyboard</li>
-            <li>Choose bigger machine type in Codespaces for more RAM</li>
-            <li>Colab gives free GPU (T4) for notebooks</li>
-            <li>Not a full Windows PC — Linux desktop + Colab notebooks</li>
-            <li>Light browser games possible; heavy games not supported</li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>Repo</h2>
-        <a class="btn btn-purple" href="https://github.com/m4778942-boop/Amirthebashiry-" target="_blank">View Project on GitHub</a>
-    </div>
-
-    <p style="text-align:center; font-size:0.9em;">Bookmark this page on your phone for easy access.</p>
 </body>
 </html>
