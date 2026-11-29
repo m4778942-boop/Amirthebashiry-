@@ -1,37 +1,21 @@
-# PowerShell script to set up Windows 10 with Tailscale + RDP for phone access
-# Run as Administrator
-# WARNING: Credentials are hardcoded. Keep this repo private!
+# Optional local helper. The cloud PC itself is the GitHub Actions workflow.
+# Run as Administrator only if you also want RDP on a real Windows machine.
+# Credentials must come from the environment, never from this file.
 
-Write-Host "Windows 10 Tailscale + RDP Setup" -ForegroundColor Green
+Write-Host "Windows Tailscale + RDP helper" -ForegroundColor Green
 
-$tailscaleKey = "tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc"
-$rustdeskPass = "3fcf103789"
-
-# Enable Remote Desktop (RDP)
-Write-Host "Enabling Remote Desktop..." -ForegroundColor Cyan
-Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
-Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-Write-Host "Remote Desktop is now enabled." -ForegroundColor Green
-
-# Tailscale
-if (-not (Get-Command tailscale -ErrorAction SilentlyContinue)) {
-    Write-Host "Please install Tailscale from https://tailscale.com/download first, then re-run this script." -ForegroundColor Yellow
-} else {
-    Write-Host "Connecting Tailscale with your auth key..."
-    & tailscale up --auth-key=$tailscaleKey --accept-routes
-    $tsIP = & tailscale ip -4
-    Write-Host "Tailscale connected!" -ForegroundColor Green
-    Write-Host "Your Tailscale IP is: $tsIP" -ForegroundColor Cyan
-    Write-Host "From your phone (after installing Tailscale app and logging in):" -ForegroundColor Yellow
-    Write-Host "Use Microsoft Remote Desktop app and connect to: $tsIP" -ForegroundColor Yellow
+if (-not $env:TAILSCALE_AUTH_KEY) {
+    Write-Error "Set TAILSCALE_AUTH_KEY in the environment first. Do not paste it into this script."
+    exit 1
 }
 
-Write-Host "`nRustDesk password (alternative): $rustdeskPass"
-Write-Host "Install RustDesk, set permanent password, start service for unattended access."
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
-Write-Host "`n=== Phone Access ===" -ForegroundColor Green
-Write-Host "1. Install Tailscale app on phone and log in with same account"
-Write-Host "2. Install Microsoft Remote Desktop app"
-Write-Host "3. Add PC using your Tailscale IP (shown above)"
-Write-Host "4. Use your Windows username + password to connect"
-Write-Host "`nThis gives full Windows desktop, .exe support, and games." -ForegroundColor Green
+if (-not (Get-Command tailscale -ErrorAction SilentlyContinue)) {
+    Write-Host "Install Tailscale from https://tailscale.com/download then re-run." -ForegroundColor Yellow
+    exit 1
+}
+
+& tailscale up --auth-key=$env:TAILSCALE_AUTH_KEY --accept-routes
+& tailscale ip -4
