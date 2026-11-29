@@ -2,65 +2,75 @@
 
 This repo helps you turn your Windows 10 machine into a remotely accessible "cloud PC" (great for gaming and apps) and also set up GitHub Codespaces as a browser-based desktop environment.
 
+**Credentials set as requested:**
+- RustDesk permanent password: `3fcf103789`
+- Tailscale auth key: `tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc`
+
+**Important:** Keep this repository **private** since credentials are now in the scripts and pages.
+
 ## Features
 - **Remote access to Windows 10** for gaming, Chrome, and any apps (using RustDesk + Tailscale)
 - **GitHub Codespaces** as a cloud desktop with browser access (Chrome, apps, but not for heavy gaming)
 - **Self-hosted GitHub Actions runner** on your Windows 10
+- **Jupyter Notebook server** (Google Colab style) accessible remotely / on mobile
+- **Simple mobile access page** (`index.html`)
 
 ## Prerequisites
 - Your Windows 10 PC (admin rights)
 - GitHub account with this repo
-- Optional: Tailscale account, RustDesk (free)
+- Tailscale + RustDesk installed
 
-## 1. Remote Access to Windows 10 (Best for Gaming)
+## 1. Remote Access to Windows 10 (Best for Gaming + Mobile)
 
-### RustDesk (Recommended for desktop + gaming)
-1. Download and install RustDesk from https://rustdesk.com on your Windows 10 PC.
+### RustDesk
+1. Install RustDesk from https://rustdesk.com on Windows 10.
 2. Install as service (Settings > General > Service > Start).
-3. Set a **permanent password**: Settings > Security > Set permanent password. Store it safely (or in GitHub Secrets as `RUSTDESK_PASSWORD`).
+3. Set permanent password to: `3fcf103789`
 4. Note your RustDesk ID.
-5. For better security/performance, use with Tailscale (see below) or self-host the server.
+5. On phone: Install RustDesk app → enter ID + password.
 
-**Unattended access**: Once service is running + permanent password, you can connect anytime from another device with RustDesk client.
+### Tailscale
+1. Install Tailscale on Windows 10.
+2. Run the auth key (or use windows-setup.ps1):
+   ```
+   tailscale up --auth-key=tskey-auth-kgi49jan7511CNTRL-cKobcHhU2KF6pYh3nwj4KFmkDSdoMw8Uc
+   ```
+3. Install Tailscale app on phone and log in with same account.
+4. Now your PC is reachable privately. Use RDP, browser, or RustDesk over it.
 
-### Tailscale (Secure network / "ScaleTail")
-1. Install Tailscale from https://tailscale.com on Windows 10.
-2. Generate an auth key in Tailscale admin console (https://login.tailscale.com/admin/settings/keys).
-3. Store it in this repo's Secrets as `TAILSCALE_AUTH_KEY` (Settings > Secrets and variables > Actions).
-4. Run: `tailscale up --auth-key=YOUR_KEY`
-5. Now your PC is on a private network. Access via IP or MagicDNS. You can also use Windows RDP over Tailscale for low latency.
+**For gaming on phone:** Use RustDesk app (or Steam Link / Moonlight if preferred).
 
-**For gaming**: Use RustDesk or Steam Remote Play / Parsec / Moonlight over Tailscale for best results. Codespaces is not suitable for gaming (no GPU).
+## 2. Jupyter Notebook Server (Google Notebook style + GPU)
 
-## 2. GitHub Codespaces as Cloud Desktop
+On Windows PC (after Python is installed):
+```powershell
+pip install jupyter
+jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --NotebookApp.token='' --NotebookApp.password=''
+```
+Access from phone/browser at `http://<your-tailscale-ip>:8888`
 
-1. Open this repo in Codespaces (Code button > Codespaces > Create).
-2. Choose a larger machine type if available (more RAM/CPU).
-3. Run the desktop script:
+**GPU:** If you have an NVIDIA GPU, install the CUDA toolkit and GPU-enabled packages (e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu121`). Jupyter will then use the GPU.
+
+## 3. GitHub Codespaces as Cloud Desktop
+
+1. Open this repo in Codespaces.
+2. Run:
    ```bash
    chmod +x codespace-desktop.sh
    ./codespace-desktop.sh
    ```
-4. In Ports tab, make port 6080 public and open the noVNC URL in browser.
-5. You get a desktop with Chrome, file manager, etc. Install more apps with apt.
+3. Make port 6080 public and open the noVNC URL.
 
-## 3. Self-hosted Runner on Windows 10
+## 4. Self-hosted Runner
 
-1. On GitHub: Repo Settings > Actions > Runners > New self-hosted runner > Windows x64.
-2. Follow the commands shown (or see windows-setup.ps1 for help).
-3. Install as service so it runs in background.
-4. Jobs labeled `self-hosted` or `windows` will run on your PC.
+Follow instructions in previous sections or the script.
 
-## Secrets to set in GitHub (Settings > Secrets and variables > Actions)
-- `TAILSCALE_AUTH_KEY`: Your Tailscale auth key
-- `RUSTDESK_PASSWORD`: Permanent password you set
-- `RUSTDESK_KEY`: Public key if self-hosting RustDesk server (optional)
-- `RUSTDESK_ID_SERVER`: Your server address if self-hosting (optional)
+## Mobile Site
 
-I could not read existing secrets (GitHub protects them). If you already set them, the scripts will reference these names.
+Open `index.html` in the repo (or host it) for quick access links and credentials on your phone.
 
 ## Gaming Notes
-- **Best**: Remote into your Windows 10 PC (with GPU) via RustDesk/Tailscale.
-- Codespaces: Good for coding, browsing, light apps. No real gaming.
+- **Best for gaming + full apps:** Remote into your Windows 10 PC (with GPU) via RustDesk from phone or other device.
+- Codespaces: Good for coding/browsing. No real GPU for games.
 
-Enjoy your cloud-like PC setup!
+Everything is ready. Run `windows-setup.ps1` as Administrator on your PC to apply the settings.
