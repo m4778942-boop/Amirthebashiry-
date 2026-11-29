@@ -22,15 +22,22 @@ jobs:
           hostname: gh-cloud-pc
           args: --accept-routes --ssh
 
-      - name: Start desktop and RustDesk
+      - name: Start desktop, Wine, and RustDesk
         env:
           RD_PW: ${{ secrets.RUSTDESK_PASSWORD }}
           MINUTES: ${{ inputs.minutes }}
         run: |
           set -eu
+          sudo dpkg --add-architecture i386
           sudo apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            xvfb xfce4 xfce4-terminal dbus-x11 firefox wget ca-certificates python3
+            xvfb xfce4 xfce4-terminal dbus-x11 firefox wget ca-certificates python3 \
+            wine wine32 wine64 winetricks cabextract
+          # Quiet first Wine setup (creates ~/.wine)
+          export DISPLAY=:1
+          Xvfb :1 -screen 0 1280x720x24 >/tmp/xvfb.log 2>&1 &
+          sleep 2
+          wineboot -u >/tmp/wineboot.log 2>&1 || true
           VER=$(python3 - <<'PY'
           import json, urllib.request
           with urllib.request.urlopen("https://api.github.com/repos/rustdesk/rustdesk/releases/latest") as r:
@@ -40,9 +47,6 @@ jobs:
           wget -q -O /tmp/rustdesk.deb "https://github.com/rustdesk/rustdesk/releases/download/${VER}/rustdesk-${VER}-x86_64.deb"
           sudo apt-get install -y /tmp/rustdesk.deb || sudo dpkg -i /tmp/rustdesk.deb || true
           sudo apt-get install -f -y
-          export DISPLAY=:1
-          Xvfb :1 -screen 0 1280x720x24 >/tmp/xvfb.log 2>&1 &
-          sleep 2
           dbus-launch --exit-with-session startxfce4 >/tmp/xfce.log 2>&1 &
           sleep 4
           mkdir -p "$HOME/.config/rustdesk"
@@ -55,8 +59,9 @@ jobs:
           echo "Tailscale IP: ${IP}"
           echo "RustDesk ID: ${ID}"
           echo "RustDesk password is secret RUSTDESK_PASSWORD (not printed)."
-          echo "::notice title=Cloud PC::hostname gh-cloud-pc | Tailscale ${IP} | RustDesk ID ${ID}"
-          echo "Ubuntu runner only: about 2 CPU, no GPU, wiped when the job ends. Not Windows and not for games."
+          echo "Wine installed: run Windows .exe with: wine yourfile.exe"
+          echo "::notice title=Cloud PC::hostname gh-cloud-pc | Tailscale ${IP} | RustDesk ID ${ID} | wine ready"
+          echo "Ubuntu + Wine only. Not real Windows 10. No GPU. Many games/apps will fail."
           MINS="${MINUTES:-120}"
           case "$MINS" in ''|*[!0-9]*) MINS=120 ;; esac
           if [ "$MINS" -gt 330 ]; then MINS=330; fi
