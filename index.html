@@ -3,48 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Cloud PC Access</title>
+    <title>My Cloud PC - Access Anytime from Phone</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
-        h1 { color: #333; }
-        .card { background: white; padding: 20px; border-radius: 10px; margin: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .btn { display: inline-block; background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin: 5px 0; }
-        .btn:hover { background: #0056b3; }
-        code { background: #eee; padding: 2px 6px; border-radius: 3px; }
+        body { font-family: system-ui, Arial, sans-serif; max-width: 500px; margin: 20px auto; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        h1 { text-align: center; }
+        .card { background: rgba(255,255,255,0.95); color: #333; padding: 20px; border-radius: 15px; margin: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .btn { display: block; background: #4CAF50; color: white; padding: 14px; text-align: center; text-decoration: none; border-radius: 8px; margin: 10px 0; font-weight: bold; }
+        .btn:hover { background: #45a049; }
+        .btn-blue { background: #2196F3; }
+        .btn-blue:hover { background: #0b7dda; }
+        .btn-purple { background: #9c27b0; }
+        small { color: #666; }
     </style>
 </head>
 <body>
-    <h1>💻 My Cloud PC</h1>
-    <p>Access your Windows 10 PC from phone or anywhere.</p>
+    <h1>🌐 My Cloud PC</h1>
+    <p style="text-align:center;">Access your GitHub cloud desktop + Google Colab from your phone anytime.</p>
 
     <div class="card">
-        <h2>RustDesk (Best for full desktop + gaming)</h2>
-        <p>Password: <code>3fcf103789</code></p>
-        <p>1. Install RustDesk app on your phone.</p>
-        <p>2. Enter your PC's RustDesk ID and the password above.</p>
-        <a class="btn" href="https://rustdesk.com/download" target="_blank">Get RustDesk App</a>
+        <h2>1. Start Cloud Desktop (Codespaces)</h2>
+        <p>Full Linux desktop in the cloud with browser, apps, virtual keyboard & mouse for mobile.</p>
+        <a class="btn" href="https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=m4778942-boop/Amirthebashiry-" target="_blank">Launch Codespace</a>
+        <p><small>After it starts: Run <code>./codespace-desktop.sh</code> then open port 6080.</small></p>
     </div>
 
     <div class="card">
-        <h2>Tailscale Network</h2>
-        <p>Your PC is on Tailscale. Install Tailscale app on phone and log in with the same account.</p>
-        <p>Then you can use RDP, browser, or other apps over the private network.</p>
-        <a class="btn" href="https://tailscale.com/download" target="_blank">Get Tailscale App</a>
+        <h2>2. Google Colab (with GPU)</h2>
+        <p>Free GPU notebooks mixed in. Great for AI, coding, and extra compute.</p>
+        <a class="btn btn-blue" href="https://colab.research.google.com/#create=true" target="_blank">Open New Colab</a>
+        <p><small>In Colab: Runtime > Change runtime type > GPU for free T4 GPU.</small></p>
     </div>
 
     <div class="card">
-        <h2>Jupyter Notebook (GPU if available)</h2>
-        <p>Start on PC with:</p>
-        <code>jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser</code>
-        <p>Then open <code>http://<tailscale-ip>:8888</code> on phone browser.</p>
+        <h2>3. Quick Tips for Phone</h2>
+        <ul>
+            <li>Desktop uses noVNC: Touch = mouse, sidebar has keyboard</li>
+            <li>Choose bigger machine type in Codespaces for more RAM</li>
+            <li>Colab gives free GPU (T4) for notebooks</li>
+            <li>Not a full Windows PC — Linux desktop + Colab notebooks</li>
+            <li>Light browser games possible; heavy games not supported</li>
+        </ul>
     </div>
 
     <div class="card">
-        <h2>Codespaces Desktop</h2>
-        <p>Open the GitHub repo in Codespaces for a browser desktop.</p>
-        <a class="btn" href="https://github.com/m4778942-boop/Amirthebashiry-" target="_blank">Go to Repo</a>
+        <h2>Repo</h2>
+        <a class="btn btn-purple" href="https://github.com/m4778942-boop/Amirthebashiry-" target="_blank">View Project on GitHub</a>
     </div>
 
-    <p><small>Keep this page private. Credentials are shown for your convenience.</small></p>
+    <p style="text-align:center; font-size:0.9em;">Bookmark this page on your phone for easy access.</p>
 </body>
 </html>
