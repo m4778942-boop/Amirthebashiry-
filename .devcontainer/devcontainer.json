@@ -1,18 +1,24 @@
 {
-  "name": "Cloud PC Desktop",
+  "name": "Full Cloud PC Desktop",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {},
-  "postCreateCommand": "chmod +x codespace-desktop.sh && echo 'Run ./codespace-desktop.sh to start desktop'",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "postCreateCommand": "chmod +x codespace-desktop.sh && echo 'Run ./codespace-desktop.sh to start your cloud desktop'",
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
-      "label": "noVNC Desktop",
-      "onAutoForward": "notify"
+      "label": "Cloud Desktop (noVNC)",
+      "onAutoForward": "notify",
+      "visibility": "public"
     }
   },
   "customizations": {
     "vscode": {
-      "extensions": ["ms-azuretools.vscode-docker"]
+      "extensions": []
     }
   }
 }
